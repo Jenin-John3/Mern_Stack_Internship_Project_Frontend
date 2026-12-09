@@ -1,9 +1,11 @@
 import axios from "axios";
 
-// All requests go to /api (Vite forwards them to Express).
+// Uses VITE_API_URL in production (e.g. Render backend), or /api locally via Vite proxy.
 // withCredentials sends the HttpOnly login cookie with every request.
+const apiBase = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+
 const api = axios.create({
-  baseURL: "/api",
+  baseURL: apiBase ? `${apiBase}/api` : "/api",
   withCredentials: true,
 });
 
